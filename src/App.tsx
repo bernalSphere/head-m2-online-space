@@ -16,6 +16,7 @@ import { FileNode } from './canvas/nodes/FileNode'
 import { GroupNode } from './canvas/nodes/GroupNode'
 import { LinkNode } from './canvas/nodes/LinkNode'
 import { TextNode } from './canvas/nodes/TextNode'
+import { setFiles } from './canvas/resolve'
 
 const nodeTypes = {
   text: TextNode,
@@ -42,9 +43,11 @@ export default function App() {
     let cancelled = false
 
     async function load() {
-      const manifest = await getJson<{ canvases: string[] }>(
-        contentUrl('manifest.json'),
-      )
+      const manifest = await getJson<{
+        canvases: string[]
+        files?: Record<string, string>
+      }>(contentUrl('manifest.json'))
+      setFiles(manifest.files)
       // ?canvas=dossier/mon.canvas pour choisir un canvas, sinon le premier
       const wanted = new URLSearchParams(window.location.search).get('canvas')
       const path =

@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import type { Node, NodeProps } from '@xyflow/react'
 import { Handles } from '../Handles'
 import { Md } from '../Md'
+import { resolveUrl } from '../resolve'
 import { accentStyle } from '../style'
-import { contentUrl } from '../url'
 
 export type FileData = { file: string; color?: string }
 
@@ -12,7 +12,7 @@ const MARKDOWN = /\.md$/i
 
 export function FileNode({ data }: NodeProps<Node<FileData>>) {
   const { file, color } = data
-  const url = contentUrl(file)
+  const url = resolveUrl(file)
   const isImage = IMAGE.test(file)
   const isMd = MARKDOWN.test(file)
   const name = file.split('/').pop() ?? file
@@ -43,7 +43,9 @@ export function FileNode({ data }: NodeProps<Node<FileData>>) {
       <>
         <Handles />
         <div className="card card--image" style={accentStyle(color)}>
-          <img src={url} alt={name} />
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            <img src={url} alt={name} />
+          </a>
         </div>
       </>
     )

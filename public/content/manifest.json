@@ -1,5 +1,9 @@
 {
   "canvases": [
     "online-canvas-test.canvas"
-  ]
+  ],
+  "files": {
+    "test-canvas-online/img/beanie-baby-box-1.jpg": "img/beanie-baby-box-1.jpg",
+    "beanie-baby-box-1.jpg": "img/beanie-baby-box-1.jpg"
+  }
 }
