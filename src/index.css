@@ -1,0 +1,161 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --card: #ffffff;
+  --text: #222222;
+  --muted: #777777;
+  --border: #c9c9cf;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1e1e;
+    --card: #262626;
+    --text: #dcddde;
+    --muted: #999999;
+    --border: #4a4a4a;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.status {
+  padding: 2rem;
+}
+
+.react-flow {
+  background: var(--bg);
+}
+
+.react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.react-flow__edge-text {
+  fill: var(--text);
+}
+
+.react-flow__edge-textbg {
+  fill: var(--bg);
+}
+
+/* Cartes */
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 10px 14px;
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--accent, var(--border));
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  user-select: text;
+}
+
+.card a {
+  color: inherit;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.card-title {
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.card--image {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card--image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Groupes */
+.group {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--accent, var(--border));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent, var(--muted)) 8%, transparent);
+}
+
+.group-label {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  font-size: 13px;
+  background: var(--card);
+  border: 1px solid var(--accent, var(--border));
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* Markdown */
+.md > :first-child {
+  margin-top: 0;
+}
+
+.md > :last-child {
+  margin-bottom: 0;
+}
+
+.md h1,
+.md h2,
+.md h3 {
+  margin: 0.6em 0 0.3em;
+  line-height: 1.25;
+}
+
+.md pre {
+  overflow: auto;
+  padding: 8px;
+  background: color-mix(in srgb, var(--muted) 15%, transparent);
+  border-radius: 6px;
+}
+
+.md code {
+  font-size: 0.9em;
+}
+
+.md img {
+  max-width: 100%;
+}
+
+.md table {
+  border-collapse: collapse;
+}
+
+.md th,
+.md td {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+}

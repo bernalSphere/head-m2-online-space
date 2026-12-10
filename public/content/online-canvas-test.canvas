@@ -1,0 +1,13 @@
+{
+	"nodes":[
+		{"id":"574bd104eb3cfa13","x":80,"y":-80,"width":640,"height":720,"type":"group","label":"Test de sections"},
+		{"id":"4c3cf7183109a9ec","x":-920,"y":-40,"width":400,"height":400,"type":"file","file":"test-canvas-online/img/beanie-baby-box-1.jpg"},
+		{"id":"f2676b35366f7fb6","type":"text","text":"Ceci est un test","x":-240,"y":-640,"width":250,"height":60},
+		{"id":"c0fdc8db15b6b44d","type":"link","url":"https://satnogs.org/","x":130,"y":-40,"width":400,"height":400}
+	],
+	"edges":[
+		{"id":"9000b73c8dec396a","fromNode":"f2676b35366f7fb6","fromSide":"bottom","toNode":"4c3cf7183109a9ec","toSide":"top"},
+		{"id":"682effbb9875fde8","fromNode":"4c3cf7183109a9ec","fromSide":"top","toNode":"f2676b35366f7fb6","toSide":"bottom"},
+		{"id":"8ffb6a4e3d556abb","fromNode":"f2676b35366f7fb6","fromSide":"bottom","toNode":"c0fdc8db15b6b44d","toSide":"top"}
+	]
+}
