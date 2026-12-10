@@ -87,7 +87,7 @@ export default function App() {
       minZoom={0.05}
       maxZoom={2}
     >
-      <Background />
+      <Background color="#d0d0d6" />
       <Controls showInteractive={false} />
       <MiniMap pannable zoomable />
     </ReactFlow>
