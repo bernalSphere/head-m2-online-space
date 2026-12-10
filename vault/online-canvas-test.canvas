@@ -62,6 +62,15 @@
       "height": 400,
       "type": "file",
       "file": "test-canvas-online/canvas-web-model-claude/canvas-web/vault/online-canvas-test.canvas"
+    },
+    {
+      "id": "a51dd105-6d8e-4f64-8aea-b41cf272e55e",
+      "x": -439.6858512158757,
+      "y": -11.73820417356588,
+      "width": 250,
+      "height": 120,
+      "type": "text",
+      "text": "Diffeérent ?"
     }
   ],
   "edges": [
