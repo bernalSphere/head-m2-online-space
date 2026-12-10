@@ -6,6 +6,7 @@ import {
   ReactFlow,
   type Edge,
   type Node,
+  type NodeTypes,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { toFlow } from './canvas/convert'
@@ -21,7 +22,7 @@ const nodeTypes = {
   file: FileNode,
   link: LinkNode,
   group: GroupNode,
-}
+} as unknown as NodeTypes
 
 type State =
   | { status: 'loading' }
