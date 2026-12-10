@@ -10,7 +10,7 @@ import {
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { toFlow } from './canvas/convert'
-import type { CanvasData } from './canvas/types'
+import type { CanvasData, LinkPreview } from './canvas/types'
 import { contentUrl } from './canvas/url'
 import { FileNode } from './canvas/nodes/FileNode'
 import { GroupNode } from './canvas/nodes/GroupNode'
@@ -43,10 +43,13 @@ export default function App() {
     let cancelled = false
 
     async function load() {
-      const manifest = await getJson<{
-        canvases: string[]
-        files?: Record<string, string>
-      }>(contentUrl('manifest.json'))
+      const [manifest, previews] = await Promise.all([
+        getJson<{
+          canvases: string[]
+          files?: Record<string, string>
+        }>(contentUrl('manifest.json')),
+        getJson<Record<string, LinkPreview>>(contentUrl('previews.json')),
+      ])
       setFiles(manifest.files)
       // ?canvas=dossier/mon.canvas pour choisir un canvas, sinon le premier
       const wanted = new URLSearchParams(window.location.search).get('canvas')
@@ -56,7 +59,7 @@ export default function App() {
           : manifest.canvases[0]
       if (!path) throw new Error('Aucun fichier .canvas trouvé dans vault/')
       const data = await getJson<CanvasData>(contentUrl(path))
-      if (!cancelled) setState({ status: 'ready', ...toFlow(data) })
+      if (!cancelled) setState({ status: 'ready', ...toFlow(data, previews) })
     }
 
     load().catch((e: unknown) => {

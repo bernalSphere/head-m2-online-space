@@ -1,10 +1,12 @@
 {
 	"nodes":[
-		{"id":"574bd104eb3cfa13","type":"group","x":80,"y":-120,"width":640,"height":760,"label":"Test de sections"},
+		{"id":"574bd104eb3cfa13","type":"group","x":80,"y":-120,"width":1000,"height":760,"label":"Test URL"},
 		{"id":"f2676b35366f7fb6","type":"text","text":"Ceci est un test","x":-240,"y":-640,"width":250,"height":60},
 		{"id":"e01e92f7a5be2db1","type":"text","text":"ceci est un nouveau test pour le déployement","x":-600,"y":400,"width":250,"height":60},
 		{"id":"4c3cf7183109a9ec","type":"file","file":"test-canvas-online/img/beanie-baby-box-1.jpg","x":-1040,"y":-360,"width":400,"height":400},
-		{"id":"c0fdc8db15b6b44d","type":"link","url":"https://satnogs.org/","x":200,"y":60,"width":400,"height":400}
+		{"id":"c0fdc8db15b6b44d","type":"link","url":"https://satnogs.org/","x":200,"y":60,"width":400,"height":400},
+		{"id":"2bc20e2b03ebf19f","x":640,"y":60,"width":400,"height":400,"type":"link","url":"https://www.jeuxvideo.com/"},
+		{"id":"2f322d85fe05001f","x":1160,"y":-120,"width":400,"height":400,"type":"file","file":"test-canvas-online/canvas-web-model-claude/canvas-web/vault/online-canvas-test.canvas"}
 	],
 	"edges":[
 		{"id":"9000b73c8dec396a","fromNode":"f2676b35366f7fb6","fromSide":"bottom","toNode":"4c3cf7183109a9ec","toSide":"top"},

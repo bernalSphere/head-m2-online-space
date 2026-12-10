@@ -27,6 +27,12 @@ export type CanvasEdge = {
   label?: string
 }
 
+export type LinkPreview = {
+  title?: string
+  description?: string
+  image?: string
+}
+
 export type CanvasData = {
   nodes?: CanvasNode[]
   edges?: CanvasEdge[]

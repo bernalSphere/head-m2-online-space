@@ -2,6 +2,13 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Aperçus web
+
+Les nœuds URL affichent une carte basée sur les métadonnées Open Graph du site,
+avec un lien pour ouvrir la page. Les métadonnées sont générées au build par
+`scripts/build-previews.mjs`; les sites qui n'en fournissent pas affichent un
+message de repli.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

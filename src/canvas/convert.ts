@@ -1,5 +1,5 @@
 import { MarkerType, type Edge, type Node } from '@xyflow/react'
-import type { CanvasData, CanvasNode } from './types'
+import type { CanvasData, CanvasNode, LinkPreview } from './types'
 
 // Couleurs prédéfinies d'Obsidian : "1" à "6"
 const PRESETS: Record<string, string> = {
@@ -17,21 +17,34 @@ export function resolveColor(color?: string): string | undefined {
   return /^#[0-9a-fA-F]{3,8}$/.test(color) ? color : undefined
 }
 
-function toData(n: CanvasNode): Record<string, unknown> {
+function toData(
+  n: CanvasNode,
+  previews: Record<string, LinkPreview>,
+): Record<string, unknown> {
   const color = resolveColor(n.color)
   switch (n.type) {
     case 'text':
       return { text: n.text, color }
     case 'file':
       return { file: n.file, color }
-    case 'link':
-      return { url: n.url, color }
+    case 'link': {
+      let url = n.url
+      try {
+        url = new URL(n.url).href
+      } catch {
+        // Keep invalid URLs unchanged so LinkNode can display its fallback.
+      }
+      return { url: n.url, color, preview: previews[url] }
+    }
     case 'group':
       return { label: n.label, color }
   }
 }
 
-export function toFlow(data: CanvasData): { nodes: Node[]; edges: Edge[] } {
+export function toFlow(
+  data: CanvasData,
+  previews: Record<string, LinkPreview> = {},
+): { nodes: Node[]; edges: Edge[] } {
   const raw = data.nodes ?? []
   // Les groupes d'abord : ils sont dessinés derrière le reste.
   const ordered = [
@@ -45,7 +58,7 @@ export function toFlow(data: CanvasData): { nodes: Node[]; edges: Edge[] } {
     position: { x: n.x, y: n.y },
     width: n.width,
     height: n.height,
-    data: toData(n),
+    data: toData(n, previews),
     draggable: false,
     selectable: false,
     connectable: false,

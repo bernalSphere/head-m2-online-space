@@ -4,6 +4,8 @@
   ],
   "files": {
     "test-canvas-online/img/beanie-baby-box-1.jpg": "img/beanie-baby-box-1.jpg",
-    "beanie-baby-box-1.jpg": "img/beanie-baby-box-1.jpg"
+    "beanie-baby-box-1.jpg": "img/beanie-baby-box-1.jpg",
+    "test-canvas-online/canvas-web-model-claude/canvas-web/vault/online-canvas-test.canvas": "online-canvas-test.canvas",
+    "online-canvas-test.canvas": "online-canvas-test.canvas"
   }
 }

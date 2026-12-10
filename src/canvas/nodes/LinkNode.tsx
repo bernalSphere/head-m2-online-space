@@ -1,8 +1,13 @@
 import type { Node, NodeProps } from '@xyflow/react'
 import { Handles } from '../Handles'
 import { accentStyle } from '../style'
+import type { LinkPreview } from '../types'
 
-export type LinkData = { url: string; color?: string }
+export type LinkData = {
+  url: string
+  color?: string
+  preview?: LinkPreview
+}
 
 function parse(url: string): URL | undefined {
   try {
@@ -15,6 +20,7 @@ function parse(url: string): URL | undefined {
 
 export function LinkNode({ data }: NodeProps<Node<LinkData>>) {
   const u = parse(data.url)
+  const preview = data.preview
 
   if (!u) {
     return (
@@ -31,16 +37,37 @@ export function LinkNode({ data }: NodeProps<Node<LinkData>>) {
   return (
     <>
       <Handles />
-      <a
-        className="card card--link"
-        style={accentStyle(data.color)}
-        href={u.href}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <div className="card-title">{u.hostname.replace(/^www\./, '')}</div>
-        <div className="link-url">{u.href}</div>
-      </a>
+      <div className="card card--link" style={accentStyle(data.color)}>
+        <a
+          className="link-header"
+          href={u.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {u.hostname.replace(/^www\./, '')}
+        </a>
+        {preview?.image && (
+          <a
+            className="link-image"
+            href={u.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={-1}
+          >
+            <img src={preview.image} alt="" loading="lazy" referrerPolicy="no-referrer" />
+          </a>
+        )}
+        <div className="link-content">
+          <div className="link-title">{preview?.title ?? u.hostname}</div>
+          {preview?.description ? (
+            <p className="link-description">{preview.description}</p>
+          ) : (
+            <p className="link-description muted">
+              Aperçu indisponible. Cliquez sur le nom du site pour l’ouvrir.
+            </p>
+          )}
+        </div>
+      </div>
     </>
   )
 }

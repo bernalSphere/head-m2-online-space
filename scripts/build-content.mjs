@@ -126,6 +126,7 @@ writeFileSync(
   join(DEST, 'manifest.json'),
   JSON.stringify({ canvases, files }, null, 2),
 )
+writeFileSync(join(DEST, 'previews.json'), '{}\n')
 
 if (canvases.length === 0) console.warn('⚠ Aucun .canvas trouvé dans vault/')
 console.log(

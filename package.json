@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "node scripts/build-content.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/build-content.mjs",
+    "prebuild": "node scripts/build-content.mjs && node scripts/build-previews.mjs",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
