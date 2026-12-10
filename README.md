@@ -11,6 +11,12 @@ Currently, two official plugins are available:
 
 The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
+## GitHub Pages
+
+The Vite build uses relative asset paths, so the app and its canvas content work
+both at the root of a GitHub Pages site and under a repository subpath. The
+included GitHub Actions workflow builds and deploys the site.
+
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:

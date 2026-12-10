@@ -24,8 +24,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # base = /nom-du-repo/ (si le repo s'appelle <pseudo>.github.io, mets --base=/)
-      - run: npm run build -- --base=/${{ github.event.repository.name }}/
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
