@@ -86,7 +86,6 @@ export default function App() {
       fitView
       minZoom={0.05}
       maxZoom={2}
-      colorMode="system"
     >
       <Background />
       <Controls showInteractive={false} />
