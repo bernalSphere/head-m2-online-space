@@ -146,3 +146,24 @@ body {
   padding: 2px 8px;
   border: 1px solid var(--border);
 }
+
+.react-flow,
+.react-flow.dark {
+  --xy-background-color: #ffffff;
+  --xy-node-color: #222222;
+  --xy-edge-stroke: #9a9aa2;
+  --xy-controls-button-background-color: #ffffff;
+  --xy-controls-button-color: #222222;
+  --xy-controls-button-border-color: #dddddd;
+  --xy-minimap-background-color: #ffffff;
+  background-color: #ffffff !important;
+  color: #222222;
+}
+
+.react-flow__edge-path {
+  stroke: #9a9aa2;
+}
+
+.group-label {
+  color: #222222;
+}
