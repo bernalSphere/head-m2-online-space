@@ -7,16 +7,6 @@
   --border: #c9c9cf;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #ffffff;
-    --card: #262626;
-    --text: #dcddde;
-    --muted: #999999;
-    --border: #4a4a4a;
-  }
-}
-
 html,
 body,
 #root {
@@ -51,7 +41,6 @@ body {
   fill: var(--bg);
 }
 
-/* Cartes */
 .card {
   box-sizing: border-box;
   width: 100%;
@@ -95,7 +84,6 @@ body {
   object-fit: contain;
 }
 
-/* Groupes */
 .group {
   position: relative;
   box-sizing: border-box;
@@ -119,7 +107,6 @@ body {
   white-space: nowrap;
 }
 
-/* Markdown */
 .md > :first-child {
   margin-top: 0;
 }
