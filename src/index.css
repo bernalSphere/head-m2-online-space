@@ -9,7 +9,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1e1e1e;
+    --bg: #ffffff;
     --card: #262626;
     --text: #dcddde;
     --muted: #999999;
