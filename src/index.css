@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #ffffff;
   --card: #ffffff;
   --text: #222222;
@@ -7,7 +7,7 @@
   --border: #c9c9cf;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
     --bg: #ffffff;
     --card: #262626;
